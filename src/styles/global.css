@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700;900&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c96c;
+  --gold-dim: rgba(201, 168, 76, 0.15);
+  --gold-border: rgba(201, 168, 76, 0.3);
+  --bg-base: #1a1a1a;
+  --bg-card: #242424;
+  --bg-elevated: #2e2e2e;
+  --bg-bar: #111111;
+  --text-primary: #f5f0e8;
+  --text-secondary: #9a9080;
+  --text-muted: #666666;
+  --border: #333333;
+  --border-light: #2a2a2a;
+  --green: #6ac06a;
+  --green-dim: rgba(106, 192, 106, 0.12);
+  --green-border: rgba(106, 192, 106, 0.3);
+  --red: #e05555;
+  --red-dim: rgba(224, 85, 85, 0.1);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-ui: 'Lato', 'Helvetica Neue', sans-serif;
+  --radius: 8px;
+  --radius-sm: 4px;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Buttons ─────────────────────────────────────────── */
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: #1a1208;
+  font-family: var(--font-ui);
+  font-weight: 900;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+.btn-gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.3);
+}
+.btn-gold:active:not(:disabled) { transform: translateY(0); }
+.btn-gold:disabled { opacity: 0.38; cursor: not-allowed; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-size: 11px;
+  transition: all 0.2s ease;
+}
+.btn-outline:hover { background: var(--gold-dim); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { color: var(--text-primary); border-color: #555; }
+
+.btn-danger {
+  background: var(--red-dim);
+  color: var(--red);
+  border: 1px solid rgba(224, 85, 85, 0.3);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+.btn-danger:hover { background: rgba(224, 85, 85, 0.2); }
+
+/* ── Cards ───────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.card-active {
+  border-color: var(--gold-border);
+}
+.card-served {
+  background: #1e221e;
+  border-color: #2a3a2a;
+}
+
+/* ── Form inputs ─────────────────────────────────────── */
+input, select {
+  background: var(--bg-elevated);
+  border: 1px solid #444;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 11px 14px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+input:focus { border-color: var(--gold); }
+select { cursor: pointer; }
+
+/* ── Animations ──────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.18); }
+}
+@keyframes flashBg {
+  0%, 100% { background: var(--bg-bar); }
+  40%      { background: rgba(201, 168, 76, 0.12); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-4px); }
+  40%      { transform: translateX(4px); }
+  60%      { transform: translateX(-3px); }
+  80%      { transform: translateX(3px); }
+}
+
+.fade-in      { animation: fadeIn 0.3s ease forwards; }
+.slide-up     { animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.slide-right  { animation: slideInRight 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.pulse-once   { animation: pulse 0.55s ease; }
+
+/* ── Scrollbar hide ──────────────────────────────────── */
+.scroll-hide::-webkit-scrollbar { display: none; }
+.scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Divider ─────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+/* ── Tags / badges ───────────────────────────────────── */
+.tag-gold {
+  background: var(--gold-dim);
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+  border-radius: 3px;
+  font-size: 11px;
+  padding: 2px 8px;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.tag-green {
+  background: var(--green-dim);
+  color: var(--green);
+  border: 1px solid var(--green-border);
+  border-radius: 3px;
+  font-size: 11px;
+  padding: 2px 8px;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
